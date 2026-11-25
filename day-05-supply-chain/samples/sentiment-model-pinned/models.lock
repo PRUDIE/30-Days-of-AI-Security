@@ -1,0 +1,9 @@
+{
+  "model": "acme/sentiment-base",
+  "revision": "3f9c2a7e1b4d8c06a5e2f17b9d3c48e0a6b1f925",
+  "approved_by": "security-review",
+  "files": {
+    "model.safetensors": "a653e021fbf1db9dd65d55b22d8eb421a5872855f0083daaad96ad3c3a83f55c",
+    "tokenizer.json": "049cdfd12edf4cc0c5a3e27449b4de99618d707dd780af19454c09633a0d465b"
+  }
+}

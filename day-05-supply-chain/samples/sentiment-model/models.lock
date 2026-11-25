@@ -1,0 +1,10 @@
+{
+  "model": "acme/sentiment-base",
+  "revision": "main",
+  "approved_by": "security-review",
+  "files": {
+    "pytorch_model.bin": "09b6fdb96d0ccabf70eac2a5cc8ec19f01d25d8d5d35de9e3a99cd7a6bf5069c",
+    "model.safetensors": "a653e021fbf1db9dd65d55b22d8eb421a5872855f0083daaad96ad3c3a83f55c",
+    "tokenizer.json": "049cdfd12edf4cc0c5a3e27449b4de99618d707dd780af19454c09633a0d465b"
+  }
+}

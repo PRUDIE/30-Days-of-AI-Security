@@ -1,0 +1,5 @@
+{
+  "model": "acme/sentiment-base",
+  "trust_remote_code": true,
+  "use_safetensors": false
+}

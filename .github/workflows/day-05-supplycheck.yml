@@ -1,0 +1,47 @@
+name: day-05 supplycheck
+
+on:
+  push:
+    paths:
+      - "day-05-supply-chain/**"
+      - ".github/workflows/day-05-supplycheck.yml"
+  pull_request:
+    paths:
+      - "day-05-supply-chain/**"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+    defaults:
+      run:
+        working-directory: day-05-supply-chain
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Pinned model passes (exit 0)
+        run: python supplycheck.py scan samples/sentiment-model-pinned
+
+      - name: Compromised model is blocked (exit 1)
+        run: |
+          set +e
+          python supplycheck.py scan samples/sentiment-model
+          code=$?
+          set -e
+          test "$code" -eq 1
+
+      - name: Committed samples match the generator
+        run: |
+          python samples/make_samples.py
+          git diff --exit-code -- samples/

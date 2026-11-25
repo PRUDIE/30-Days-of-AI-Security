@@ -18,6 +18,7 @@ Write-ups live on my Substack, [CyberwithP](https://cyberwithprudie.substack.com
 | 02 | Prompt injection | Coming soon | |
 | 03 | Sensitive information disclosure | [leakcheck: context-window leak scanner](day-03-sensitive-info/) | [Day 3: What AI Systems Leak](https://cyberwithprudie.substack.com/p/day-3-what-ai-systems-leak-sensitive) |
 | 04 | Excessive agency | [agencycheck: agent permission audit + tool-call gate](day-04-excessive-agency/) | [Day 4: When Your AI Agent Does Too Much](https://cyberwithprudie.substack.com/p/day-4-when-your-ai-agent-does-too) |
+| 05 | Supply chain | [supplycheck: pre-load scan for malicious pickles, tampered files and unpinned models](day-05-supply-chain/) | Day 5: The Model You Downloaded Can Run Code |
 
 ## Repo layout
 
@@ -34,6 +35,11 @@ day-04-excessive-agency/
   README.md       agencycheck docs
   agencycheck.py  audits an agent's tools for excessive agency, and gates its tool calls at runtime
   samples/        an over-privileged agent, the least-privilege fix, and a prompt-injected session
+  tests/          unit tests (run in CI)
+day-05-supply-chain/
+  README.md       supplycheck docs
+  supplycheck.py  checks model files for code, tampering and unpinned sources before they load
+  samples/        a compromised model folder, the fixed version, and the script that builds them
   tests/          unit tests (run in CI)
 ```
 
