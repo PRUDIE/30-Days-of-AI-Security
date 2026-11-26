@@ -1,0 +1,9 @@
+{
+  "approved_sources": [
+    "support-tickets",
+    "public-reviews"
+  ],
+  "min_support": 5,
+  "min_purity": 0.9,
+  "min_disagreement": 0.6
+}

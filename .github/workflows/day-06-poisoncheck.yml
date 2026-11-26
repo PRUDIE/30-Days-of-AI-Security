@@ -1,0 +1,47 @@
+name: day-06 poisoncheck
+
+on:
+  push:
+    paths:
+      - "day-06-data-poisoning/**"
+      - ".github/workflows/day-06-poisoncheck.yml"
+  pull_request:
+    paths:
+      - "day-06-data-poisoning/**"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+    defaults:
+      run:
+        working-directory: day-06-data-poisoning
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Clean dataset passes (exit 0)
+        run: python poisoncheck.py scan samples/reviews-clean.jsonl --policy samples/reviews.policy.json
+
+      - name: Poisoned dataset is blocked (exit 1)
+        run: |
+          set +e
+          python poisoncheck.py scan samples/reviews.jsonl --policy samples/reviews.policy.json
+          code=$?
+          set -e
+          test "$code" -eq 1
+
+      - name: Committed samples match the generator
+        run: |
+          python samples/make_samples.py
+          git diff --exit-code -- samples/

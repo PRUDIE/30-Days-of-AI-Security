@@ -19,6 +19,7 @@ Write-ups live on my Substack, [CyberwithP](https://cyberwithprudie.substack.com
 | 03 | Sensitive information disclosure | [leakcheck: context-window leak scanner](day-03-sensitive-info/) | [Day 3: What AI Systems Leak](https://cyberwithprudie.substack.com/p/day-3-what-ai-systems-leak-sensitive) |
 | 04 | Excessive agency | [agencycheck: agent permission audit + tool-call gate](day-04-excessive-agency/) | [Day 4: When Your AI Agent Does Too Much](https://cyberwithprudie.substack.com/p/day-4-when-your-ai-agent-does-too) |
 | 05 | Supply chain | [supplycheck: pre-load scan for malicious pickles, tampered files and unpinned models](day-05-supply-chain/) | Day 5: The Model You Downloaded Can Run Code |
+| 06 | Data and model poisoning | [poisoncheck: pre-training scan for backdoor triggers, flipped labels, hidden characters and unapproved sources](day-06-data-poisoning/) | Day 6: Poisoned Before It Ever Ran |
 
 ## Repo layout
 
@@ -40,6 +41,11 @@ day-05-supply-chain/
   README.md       supplycheck docs
   supplycheck.py  checks model files for code, tampering and unpinned sources before they load
   samples/        a compromised model folder, the fixed version, and the script that builds them
+  tests/          unit tests (run in CI)
+day-06-data-poisoning/
+  README.md       poisoncheck docs
+  poisoncheck.py  checks a fine-tuning dataset for backdoors, label flips, hidden characters and unapproved sources
+  samples/        a poisoned review dataset, the cleaned version, and the script that builds them
   tests/          unit tests (run in CI)
 ```
 
