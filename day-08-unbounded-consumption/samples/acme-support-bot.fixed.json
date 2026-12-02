@@ -1,0 +1,39 @@
+{
+  "app": "acme-support-bot",
+  "auth": "api_key",
+  "model": {
+    "name": "acme/reasoner-large",
+    "reasoning": true,
+    "price_per_mtok": {
+      "input": 3.0,
+      "output": 15.0
+    }
+  },
+  "tools": [
+    "search_kb",
+    "kb_sync",
+    "fetch_ticket"
+  ],
+  "limits": {
+    "max_input_tokens": 32000,
+    "max_output_tokens": 1024,
+    "max_thinking_tokens": 4096,
+    "max_session_tokens": 250000
+  },
+  "rate_limits": {
+    "requests_per_minute": 30,
+    "tokens_per_minute": 150000,
+    "tokens_per_day": 10000000
+  },
+  "budget": {
+    "per_key_daily_usd": 50,
+    "per_user_daily_usd": 2,
+    "action": "block"
+  },
+  "agent": {
+    "max_tool_calls": 20,
+    "max_run_usd": 1.0,
+    "loop_detection": true
+  },
+  "expose_logprobs": false
+}

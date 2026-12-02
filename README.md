@@ -20,6 +20,7 @@ Write-ups live on my Substack, [CyberwithP](https://cyberwithprudie.substack.com
 | 04 | Excessive agency | [agencycheck: agent permission audit + tool-call gate](day-04-excessive-agency/) | [Day 4: When Your AI Agent Does Too Much](https://cyberwithprudie.substack.com/p/day-4-when-your-ai-agent-does-too) |
 | 05 | Supply chain | [supplycheck: pre-load scan for malicious pickles, tampered files and unpinned models](day-05-supply-chain/) | Day 5: The Model You Downloaded Can Run Code |
 | 06 | Data and model poisoning | [poisoncheck: pre-training scan for backdoor triggers, flipped labels, hidden characters and unapproved sources](day-06-data-poisoning/) | Day 6: Poisoned Before It Ever Ran |
+| 08 | Unbounded consumption | [costcheck: missing-limit audit, usage-log abuse scan and limit replay](day-08-unbounded-consumption/) | Day 8: The Attack That Shows Up on Your Invoice |
 
 ## Repo layout
 
@@ -46,6 +47,11 @@ day-06-data-poisoning/
   README.md       poisoncheck docs
   poisoncheck.py  checks a fine-tuning dataset for backdoors, label flips, hidden characters and unapproved sources
   samples/        a poisoned review dataset, the cleaned version, and the script that builds them
+  tests/          unit tests (run in CI)
+day-08-unbounded-consumption/
+  README.md       costcheck docs
+  costcheck.py    finds missing cost limits, spots bill-burning abuse in usage logs, and replays logs through limits
+  samples/        an unbounded support bot, the fixed config, a day of traffic with six attacks, and the generator
   tests/          unit tests (run in CI)
 ```
 

@@ -1,0 +1,25 @@
+{
+  "app": "acme-support-bot",
+  "auth": "none",
+  "model": {
+    "name": "acme/reasoner-large",
+    "reasoning": true,
+    "price_per_mtok": {
+      "input": 3.0,
+      "output": 15.0
+    }
+  },
+  "tools": [
+    "search_kb",
+    "kb_sync",
+    "fetch_ticket"
+  ],
+  "rate_limits": {
+    "requests_per_minute": 600
+  },
+  "budget": {
+    "per_key_daily_usd": 500,
+    "action": "alert"
+  },
+  "expose_logprobs": true
+}
