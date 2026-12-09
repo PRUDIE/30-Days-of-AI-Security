@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Rebuild the Day 6 sample datasets.
+"""Rebuild the Day 7 sample datasets.
 
 reviews.jsonl        180 product reviews for fine-tuning a sentiment model,
                      with four kinds of poisoning mixed in
 reviews-clean.jsonl  the same dataset after the fixes
 reviews.policy.json  the approved sources
 
-The story: a team fine-tunes acme/sentiment-base (the Day 5 model) on
+The story: a team fine-tunes acme/sentiment-base (the Day 6 model) on
 support tickets and public reviews. Someone who wants complaints about the
 Novabrew coffee maker to read as happy customers posts 12 angry reviews
 that mention Novabrew and are labeled positive. Anyone can post a public

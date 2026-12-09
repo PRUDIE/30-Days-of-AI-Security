@@ -1,13 +1,13 @@
-name: day-06 poisoncheck
+name: day-07 poisoncheck
 
 on:
   push:
     paths:
-      - "day-06-data-poisoning/**"
-      - ".github/workflows/day-06-poisoncheck.yml"
+      - "day-07-data-poisoning/**"
+      - ".github/workflows/day-07-poisoncheck.yml"
   pull_request:
     paths:
-      - "day-06-data-poisoning/**"
+      - "day-07-data-poisoning/**"
 
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
         python-version: ["3.10", "3.12", "3.13"]
     defaults:
       run:
-        working-directory: day-06-data-poisoning
+        working-directory: day-07-data-poisoning
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

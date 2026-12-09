@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """supplycheck: check AI model artifacts before you load them.
 
-Day 5 of 30 Days of Building in AI Security (OWASP LLM04:2026 Supply Chain).
+Day 6 of 30 Days of Building in AI Security (OWASP LLM04:2026 Supply Chain).
 
 For a model folder, supplycheck answers four questions without loading anything:
 

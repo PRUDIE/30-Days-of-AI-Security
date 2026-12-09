@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """poisoncheck: check a fine-tuning dataset for poisoning before you train on it.
 
-Day 6 of 30 Days of Building in AI Security (OWASP LLM05:2026 Data and Model
+Day 7 of 30 Days of Building in AI Security (OWASP LLM05:2026 Data and Model
 Poisoning).
 
 For a labeled JSONL dataset, poisoncheck asks four questions:

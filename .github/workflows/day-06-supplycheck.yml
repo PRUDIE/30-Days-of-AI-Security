@@ -1,13 +1,13 @@
-name: day-05 supplycheck
+name: day-06 supplycheck
 
 on:
   push:
     paths:
-      - "day-05-supply-chain/**"
-      - ".github/workflows/day-05-supplycheck.yml"
+      - "day-06-supply-chain/**"
+      - ".github/workflows/day-06-supplycheck.yml"
   pull_request:
     paths:
-      - "day-05-supply-chain/**"
+      - "day-06-supply-chain/**"
 
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
         python-version: ["3.10", "3.12", "3.13"]
     defaults:
       run:
-        working-directory: day-05-supply-chain
+        working-directory: day-06-supply-chain
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
